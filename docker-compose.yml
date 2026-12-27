@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: recoverai_postgres
+    environment:
+      POSTGRES_USER: recoverai
+      POSTGRES_PASSWORD: recoverai_password
+      POSTGRES_DB: recoverai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: recoverai_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: recoverai_backend
+    environment:
+      - DATABASE_URL=postgresql://recoverai:recoverai_password@postgres:5432/recoverai_db
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET=super-secret-recoverai-security-key-2026-production
+      - SIMULATION_MODE=True
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: recoverai_frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

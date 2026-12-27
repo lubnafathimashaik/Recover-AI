@@ -1,0 +1,12 @@
+[
+  "backend/tests/test_recoverai.py::test_auth_and_recovery_flow",
+  "backend/tests/test_recoverai.py::test_auth_token_generation",
+  "backend/tests/test_recoverai.py::test_decision_engine_rules",
+  "backend/tests/test_recoverai.py::test_expected_value_calculation",
+  "backend/tests/test_recoverai.py::test_failure_classifier",
+  "backend/tests/test_recoverai.py::test_health_endpoint",
+  "backend/tests/test_recoverai.py::test_password_hashing",
+  "backend/tests/test_recoverai.py::test_payment_state_machine",
+  "backend/tests/test_recoverai.py::test_recovery_probability_model",
+  "backend/tests/test_recoverai.py::test_simulation_payment_provider"
+]
